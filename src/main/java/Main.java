@@ -1,22 +1,35 @@
 import java.util.Scanner;
+import java.io.FileReader;
+import java.io.BufferedReader;
 
 public class Main {
   public static void main(String[] args) {
-    Service service = new Service();
-
-    System.out.println("Dodaj nowego studenta:");
     Scanner scanner = new Scanner(System.in);
-    System.out.println("Podaj imie studenta: ");
-    String imie = scanner.nextLine();
-    System.out.println("Podaj nazwisko studenta: ");
-    String nazwisko = scanner.nextLine();
-    System.out.println("Podaj wiek studenta: ");
-    int wiek = scanner.nextInt();
-    Student student = new Student(imie, nazwisko, wiek);
-    service.zapiszStudenta(student);
+    System.out.println("Podaj nazwisko: ");
+    String szukaneNazwisko = scanner.nextLine();
+    System.out.println("Podaj wiek: ");
+    int szukanyWiek = scanner.nextInt();
+    System.out.println("Lista szukanych studentow: ");
 
-    System.out.println("Lista studentow:");
-    service.wypiszStudentow();
+    try {
+      BufferedReader br = new BufferedReader(new FileReader("db.txt"));
+      String linia;
+
+      while ((linia = br.readLine()) != null) {
+        String[] dane = linia.split(" ");
+        String imie = dane[0];
+        String nazwisko = dane[1];
+        int wiek = Integer.parseInt(dane[2]);
+
+        if (nazwisko.equals(szukaneNazwisko) && wiek == szukanyWiek) {
+          System.out.println(imie + " " + nazwisko + " " + wiek);
+        }
+      }
+
+      br.close();
+    } catch (Exception exeption) {
+      System.out.println("Error: " + exeption.getMessage());
+    }
     scanner.close();
   }
 }
