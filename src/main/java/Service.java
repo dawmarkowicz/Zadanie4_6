@@ -45,6 +45,24 @@ public class Service {
     return wynik;
   }
 
+  public void wypiszStudentowZPrzedzialu(int min, int max) {
+    try {
+      BufferedReader br = new BufferedReader(new FileReader("db.txt"));
+      String linia;
+      while ((linia = br.readLine()) != null) {
+        String odszyfrowana = odszyfruj(linia);
+        String[] dane = odszyfrowana.split(" ");
+        int wiek = Integer.parseInt(dane[2]);
+        if (wiek >= min && wiek <= max) {
+          System.out.println(odszyfrowana);
+        }
+      }
+      br.close();
+    } catch (Exception e) {
+      System.out.println("Blad odczytu");
+    }
+  }
+
   private String odszyfruj(String tekst) {
     String wynik = "";
 
