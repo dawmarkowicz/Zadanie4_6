@@ -1,7 +1,7 @@
 public class Student {
-  private String imie;
-  private String nazwisko;
-  private int wiek;
+  public String imie;
+  public String nazwisko;
+  public int wiek;
 
   public Student(String imie, String nazwisko, int wiek) {
     this.imie = imie;

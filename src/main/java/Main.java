@@ -1,34 +1,35 @@
 import java.util.Scanner;
-import java.io.FileReader;
-import java.io.BufferedReader;
 
 public class Main {
   public static void main(String[] args) {
+    Service service = new Service();
     Scanner scanner = new Scanner(System.in);
-    System.out.println("Podaj nazwisko: ");
-    String szukaneNazwisko = scanner.nextLine();
-    System.out.println("Podaj wiek: ");
-    int szukanyWiek = scanner.nextInt();
-    System.out.println("Lista szukanych studentow: ");
 
-    try {
-      BufferedReader br = new BufferedReader(new FileReader("db.txt"));
-      String linia;
+    System.out.println("1 - Dodaj studenta");
+    System.out.println("2 - Wypisz studentow");
 
-      while ((linia = br.readLine()) != null) {
-        String[] dane = linia.split(" ");
-        String imie = dane[0];
-        String nazwisko = dane[1];
-        int wiek = Integer.parseInt(dane[2]);
+    int wybor = scanner.nextInt();
+    scanner.nextLine();
 
-        if (nazwisko.equals(szukaneNazwisko) && wiek == szukanyWiek) {
-          System.out.println(imie + " " + nazwisko + " " + wiek);
-        }
-      }
+    if (wybor == 1) {
+      System.out.print("Podaj imię: ");
+      String imie = scanner.nextLine();
 
-      br.close();
-    } catch (Exception exeption) {
-      System.out.println("Error: " + exeption.getMessage());
+      System.out.print("Podaj nazwisko: ");
+      String nazwisko = scanner.nextLine();
+
+      System.out.print("Podaj wiek: ");
+      int wiek = scanner.nextInt();
+      scanner.nextLine();
+
+      Student s = new Student(imie, nazwisko, wiek);
+      service.zapiszStudenta(s);
+
+      System.out.println("Student zapisany");
+
+    } else if (wybor == 2) {
+      System.out.println("Lista studentow:");
+      service.wypiszStudentow();
     }
     scanner.close();
   }

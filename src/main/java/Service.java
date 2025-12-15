@@ -1,31 +1,58 @@
-/*
- * import java.io.*;
- * 
- * public class Service {
- * public void zapiszStudenta(Student student) {
- * try {
- * FileWriter writer = new FileWriter("db.txt", true);
- * writer.write(student.getImie() + " " + student.getNazwisko() + " " +
- * student.getWiek() + "\n");
- * writer.close();
- * 
- * } catch (Exception exeption) {
- * System.out.println(exeption.getMessage());
- * }
- * }
- * 
- * public void wypiszStudentow() {
- * try {
- * BufferedReader br = new BufferedReader(new FileReader("db.txt"));
- * String linia;
- * while ((linia = br.readLine()) != null) {
- * System.out.println(linia);
- * }
- * br.close();
- * 
- * } catch (Exception exeption) {
- * System.out.println("Error: " + exeption.getMessage());
- * }
- * }
- * }
- */
+import java.io.*;
+
+public class Service {
+
+  private final int KLUCZ = 3;
+
+  public void zapiszStudenta(Student s) {
+    try {
+      FileWriter fw = new FileWriter("db.txt", true);
+
+      String linia = s.imie + " " + s.nazwisko + " " + s.wiek;
+      String zaszyfrowanaLinia = szyfruj(linia);
+
+      fw.write(zaszyfrowanaLinia + "\n");
+      fw.close();
+    } catch (Exception e) {
+      System.out.println("Blad zapisu");
+    }
+  }
+
+  public void wypiszStudentow() {
+    try {
+      BufferedReader br = new BufferedReader(new FileReader("db.txt"));
+      String linia;
+
+      while ((linia = br.readLine()) != null) {
+        String odszyfrowana = odszyfruj(linia);
+        System.out.println(odszyfrowana);
+      }
+
+      br.close();
+    } catch (Exception e) {
+      System.out.println("Blad odczytu");
+    }
+  }
+
+  private String szyfruj(String tekst) {
+    String wynik = "";
+
+    for (int i = 0; i < tekst.length(); i++) {
+      char znak = tekst.charAt(i);
+      znak += KLUCZ;
+      wynik += znak;
+    }
+    return wynik;
+  }
+
+  private String odszyfruj(String tekst) {
+    String wynik = "";
+
+    for (int i = 0; i < tekst.length(); i++) {
+      char znak = tekst.charAt(i);
+      znak -= KLUCZ;
+      wynik += znak;
+    }
+    return wynik;
+  }
+}
